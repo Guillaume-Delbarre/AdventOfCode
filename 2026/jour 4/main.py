@@ -40,25 +40,24 @@ for line in data :
 print(tot)
 
 # Exercice 2
-data = open("2026/jour 4/exemple_input.txt", "r").read().split("\n")
+data = open("2026/jour 4/input.txt", "r").read().split("\n")
 line = "".join(data)
 print(line)
 
-tot=0
-seqs=[""]
-found = False
-i=0
-
+i=1
+found=False
 while not found :
-    #print(f"Boucle while avec i={i}, line[i]={line[i]} \net seqs={seqs}")
-    if line[i] == '?' :
-        seqs = [s+c for s in seqs for c in colors]
-    else :
-        seqs = [s+line[i] for s in seqs]
-    i += 1
-    
-    for s in seqs :
-        if is_sequence_valid(s, line) :
-            print(len(s))
-            found = True
-            break
+    dico = {}
+    valid = True
+    for n,element in enumerate(line) :
+        if element != '?' :
+            if n%i in dico.keys() :
+                if dico[n%i] != element :
+                    valid = False
+                    break
+            else :
+                dico[n%i] = element
+    if valid :
+        print(i)
+        found=True
+    i+=1
